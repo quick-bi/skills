@@ -2,6 +2,10 @@
 
 ## [7.0.3-261201] - 2026-12-01
 
+[下载 OSS 归档](https://quickbi-skills.oss-cn-beijing.aliyuncs.com/quickbi-data-analyst.7.0.3-261201.zip)
+
+<!-- oss-release 7.0.3-261201 0a48b657e2f9b1ddb0722b3915356cf9c67c9431 -->
+
 ### Removed
 
 - 移除凭证配置引导中的中英文截图链接及强制带图要求，保留控制台入口的文字说明。

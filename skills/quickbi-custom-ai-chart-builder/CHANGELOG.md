@@ -2,6 +2,10 @@
 
 ## [7.0.1-261201] - 2026-12-01
 
+[下载 OSS 归档](https://quickbi-skills.oss-cn-beijing.aliyuncs.com/quickbi-custom-ai-chart-builder.7.0.1-261201.zip)
+
+<!-- oss-release 7.0.1-261201 0a44bd312c06948f2822caecaf54d2f87f5eb1ad -->
+
 ### Removed
 
 - 移除 MCP 配置引导中的中英文截图链接，保留控制台入口的文字说明。
