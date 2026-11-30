@@ -1,5 +1,11 @@
 # Changelog
 
+## [7.0.1-261201] - 2026-12-01
+
+### Removed
+
+- 移除 MCP 配置引导中的中英文截图链接，保留控制台入口的文字说明。
+
 ## [7.0.0-261023] - 2026-10-23
 
 [下载 OSS 归档](https://quickbi-skills.oss-cn-beijing.aliyuncs.com/quickbi-custom-ai-chart-builder.7.0.0-261023.zip)

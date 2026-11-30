@@ -6,7 +6,7 @@ description: >-
   触发条件：用户提出数据查询、取数、指标计算、排名、趋势、占比、同比或环比等问题，例如"近 30 天销售额是多少""7 月各渠道出货金额排名"；或要求生成 HTML 报告/页面、仪表板、看板、可视化报表，例如"生成一份销售分析 HTML 报告""用销售数据生成看板""把刚才的分析做成仪表板"；或者本对话已调用过本 Skill，用户继续追问数据、调整看板，补充或调整时间范围、分析维度及统计口径。
 
   不触发条件：同步数据资产、上传文件、创建数据集或数据源；执行数据建模或配置操作，例如修改数据集字段、配置权限；生成代码、文件导出等其他产物；生成报告文档 / Word / 文字报告等文档产物（仅 Quick BI 对话内以文档卡片呈现，本通道无法生成预览链接）；以及与数据分析无关的闲聊、代码编写或文档写作任务。对于前四类请求，应明确告知用户当前 Skill 不支持，并引导其前往 Quick BI 完成相关操作；其他无关请求应交由合适的能力处理。
-version: 7.0.2-261201
+version: 7.0.3-261201
 ---
 
 # Quick BI AIPro 数据问答、HTML 报告与仪表板
@@ -44,18 +44,13 @@ version: 7.0.2-261201
 
 ## 前置条件
 
-**直接执行对应的资产查询或提问命令，不要预先检查配置、不要主动向用户索取凭证**。两个入口都从 QUICKBI_* 环境变量或 `~/.qbi/config.yaml` 自动读取凭证（工作目录级 `<workspace>/.qbi/config.yaml` 可覆盖；可能已在其他入口配置过）。仅当脚本报 `CONFIG_MISSING` / `AUTH_FAILED` 时，输出下方「凭证配置引导」（**必须带截图**，只发文字步骤是错误做法），用户粘贴回配置后按 `references/setup.md`「Agent 写入规范」落盘，再重跑原命令。
+**直接执行对应的资产查询或提问命令，不要预先检查配置、不要主动向用户索取凭证**。两个入口都从 QUICKBI_* 环境变量或 `~/.qbi/config.yaml` 自动读取凭证（工作目录级 `<workspace>/.qbi/config.yaml` 可覆盖；可能已在其他入口配置过）。仅当脚本报 `CONFIG_MISSING` / `AUTH_FAILED` 时，输出下方「凭证配置引导」，用户粘贴回配置后按 `references/setup.md`「Agent 写入规范」落盘，再重跑原命令。
 
-### 凭证配置引导（报凭证类错误时原样输出，含图片）
+### 凭证配置引导（报凭证类错误时原样输出）
 
-输出下面整段引导，截图**用在线链接**嵌在回复里一起发出（按用户语言选对应版本，只输出一张）：
+输出下面的文字引导：
 
 > 请登录 Quick BI 控制台，点击**右上角头像**，在下拉菜单的「账号设置与管理」区域（「个人识别码」条目旁）点击「**一键复制 skill 配置**」，然后把复制到的内容直接粘贴到对话里发回，我来帮你写入配置文件。
->
-> 复制入口见下图红框：
->
-> - zh_CN: ![一键复制 skill 配置](https://img.alicdn.com/imgextra/i2/O1CN01D2X3PpbghdG43lXk_!!6000000001662-2-tps-2000-1088.png)
-> - en_US: ![Copy Skill Config](https://img.alicdn.com/imgextra/i2/O1CN012cmhTofGFED43lXl_!!6000000005965-2-tps-2000-1089.png)
 
 收到粘贴的配置（多行 `key: value`，含 `server_domain` / `api_key` / `api_secret`）后，按 `references/setup.md`「Agent 写入规范」写入（用户提供内容即更新意图：直接合并写入，不询问确认），再重跑原命令。
 
@@ -176,7 +171,7 @@ python scripts/chat.py --conversation-id <本次 cid> --session-id <本次 sessi
 ### 异常恢复
 
 - 失败时 stdout 输出 `{ "connected": false, "error": { code/message/suggestion/traceId } }`，按 `suggestion` 解释；报障附 `traceId`；错误码表见 `references/api.md`
-- `CONFIG_MISSING` / `AUTH_FAILED`：原样输出「凭证配置引导」（含截图），写入后重跑
+- `CONFIG_MISSING` / `AUTH_FAILED`：原样输出「凭证配置引导」，写入后重跑
 - `SSE_TIMEOUT` / `SSE_RECONNECT_EXHAUSTED`：按「分段拉取」继续获取，勿重新提交
 
 ### 会话取消
@@ -190,7 +185,7 @@ python scripts/chat.py --conversation-id <本次 cid> --session-id <本次 sessi
 3. **全程复用同一 `--session-id`**：追问、续读结果都必须带；不因问题看似无关而丢弃，除非用户明确要求开新会话
 4. **一次提问一次提交**：不拆分、不并行；分段获取不算重复提交
 5. **续读用本次的 cid**：用旧 conversation_id 会拿到上一次的结果
-6. **不预检配置、不主动索取凭证**：直接运行，仅凭证类错误时引导；引导必须带截图
+6. **不预检配置、不主动索取凭证**：直接运行，仅凭证类错误时输出文字引导
 7. **超时设 300000ms**：超时后携 cid + sessionId 继续获取，勿重新提交
 8. **展示不自己拼**：reply 原样完整透出，元信息不丢
 9. **仪表板轮次必须加 `--dashboard`**（含用户点名要饼图/折线图等图表的场景）；HTML 报告/页面与纯问数/分析轮次不要加，避免被路由成产物形式
