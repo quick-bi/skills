@@ -1,5 +1,11 @@
 # Changelog
 
+## [7.0.3-261201] - 2026-12-01
+
+### Removed
+
+- 移除凭证配置引导中的中英文截图链接及强制带图要求，保留控制台入口的文字说明。
+
 ## [7.0.2-261201] - 2026-12-01
 
 [下载 OSS 归档](https://quickbi-skills.oss-cn-beijing.aliyuncs.com/quickbi-data-analyst.7.0.2-261201.zip)

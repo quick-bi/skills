@@ -30,10 +30,7 @@
 
 1. 确认用户正在使用的 AI 客户端或 IDE。若未说明，先询问其 MCP 配置入口或官方配置文档；不得假设命令、配置文件路径或重载方式。
 2. 若该客户端支持 user、project、local 等多个配置范围，让用户选择。含鉴权信息的配置应保存在个人或本地私有范围；若该范围会同步、共享或提交到版本库，先提示凭证泄露风险。
-3. 引导用户取配置：登录 Quick BI AI Pro 控制台 → 点**左下角头像** → 「个人设置」 → 「账户信息」 → 「获取个人识别码」 → 点「**一键复制 MCP 配置**」，把复制到的内容直接粘贴回对话。复制出的是一段完整 MCP server 配置（一句英文说明加 `mcpServers.quickbi-mcp` JSON），`url` 与鉴权 header 已按用户环境填好，无需再拼装。按用户语言把截图嵌在回复里（红框即入口）：
-
-   - zh_CN: `![一键复制 MCP 配置](https://img.alicdn.com/imgextra/i4/O1CN01jnfXioYnAAB68fdG_!!6000000001269-0-tps-3024-1654.jpg)`
-   - en_US: `![Copy MCP Config](https://img.alicdn.com/imgextra/i1/O1CN01O5oNRlYvevH68fd0_!!6000000003924-0-tps-3024-1638.jpg)`
+3. 引导用户取配置：登录 Quick BI AI Pro 控制台 → 点**左下角头像** → 「个人设置」 → 「账户信息」 → 「获取个人识别码」 → 点「**一键复制 MCP 配置**」，把复制到的内容直接粘贴回对话。复制出的是一段完整 MCP server 配置（一句英文说明加 `mcpServers.quickbi-mcp` JSON），`url` 与鉴权 header 已按用户环境填好，无需再拼装。
 
    用户已有完整 `mcpServers.quickbi-mcp` 配置时，直接用它，跳过本步。
 

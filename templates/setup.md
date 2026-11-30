@@ -14,7 +14,7 @@ Quick BI skill 凭证接入模板（仅创作期使用；技能独立打包分�
   - 基础必填键：server_domain / api_key / api_secret（个人级 AK）
   - config.yaml 仅放鉴权凭证；技能自身设置放 Skill 根目录 settings.yaml（随包分发），不写入 config.yaml
   - 凭证类错误码：CONFIG_MISSING / AUTH_FAILED；不预检、不主动索取凭证，仅报错时引导
-  - 控制台「一键复制 skill 配置」截图链接（zh/en）与 Agent 写入规范
+  - 控制台「一键复制 skill 配置」文字引导与 Agent 写入规范
 
 维护：模板只影响新建技能；已发布技能（如 quickbi-data-analyst）需手动同步共性段落。
 -->
@@ -46,10 +46,7 @@ Quick BI skill 凭证接入模板（仅创作期使用；技能独立打包分�
 引导用户去 Quick BI 控制台的「个人识别码」区域一键复制配置：
 
 1. 告知用户：登录 Quick BI 控制台后，点击**右上角头像**，在下拉菜单的「账号设置与管理」区域（「个人识别码」条目旁）点击「**一键复制 skill 配置**」——复制的内容形如多行 `key: value` 配置，含 `server_domain` / `api_key` / `api_secret`
-2. 按用户语言**把截图嵌在回复里**发给用户（红框即复制入口）。截图为在线图片链接（zh/en 各一张），SKILL.md 前置条件「凭证配置引导」已内嵌同样的图片链接，优先直接按那边的话术输出：
-   - zh_CN: `![一键复制 skill 配置](https://img.alicdn.com/imgextra/i3/O1CN01Ow7zAMmLeBJ2Yc1a_!!6000000004199-2-tps-1260-734.png)`
-   - en_US: `![Copy Skill Config](https://img.alicdn.com/imgextra/i1/O1CN0175UzeUMuM4D64tUK_!!6000000003951-2-tps-2994-1634.png)`
-3. 用户把复制到的内容**直接粘贴到对话里发回**，由你按下节规范写入配置文件
+2. 用户把复制到的内容**直接粘贴到对话里发回**，由你按下节规范写入配置文件
 
 ### Agent 写入规范（拿到用户粘贴的配置后执行）
 
@@ -85,17 +82,12 @@ Skill 根目录的 `config.example.yaml` 是含全部凭证键的示例，可直
 
 ## 前置条件
 
-**直接执行提交命令，不要预先检查配置、不要主动向用户索取凭证**。脚本从 QUICKBI_* 环境变量或 `~/.qbi/config.yaml` 自动读取凭证（工作目录级 `<workspace>/.qbi/config.yaml` 可覆盖；可能已在其他入口配置过）。仅当脚本报 `CONFIG_MISSING` / `AUTH_FAILED` 时，输出下方「凭证配置引导」（**必须带截图**，只发文字步骤是错误做法），用户粘贴回配置后按 `references/setup.md`「Agent 写入规范」落盘，再重跑原命令。
+**直接执行提交命令，不要预先检查配置、不要主动向用户索取凭证**。脚本从 QUICKBI_* 环境变量或 `~/.qbi/config.yaml` 自动读取凭证（工作目录级 `<workspace>/.qbi/config.yaml` 可覆盖；可能已在其他入口配置过）。仅当脚本报 `CONFIG_MISSING` / `AUTH_FAILED` 时，输出下方「凭证配置引导」，用户粘贴回配置后按 `references/setup.md`「Agent 写入规范」落盘，再重跑原命令。
 
-### 凭证配置引导（报凭证类错误时原样输出，含图片）
+### 凭证配置引导（报凭证类错误时原样输出）
 
-输出下面整段引导，截图**用在线链接**嵌在回复里一起发出（按用户语言选对应版本，只输出一张）：
+输出下面的文字引导：
 
 > 请登录 Quick BI 控制台，点击**右上角头像**，在下拉菜单的「账号设置与管理」区域（「个人识别码」条目旁）点击「**一键复制 skill 配置**」，然后把复制到的内容直接粘贴到对话里发回，我来帮你写入配置文件。
->
-> 复制入口见下图红框：
->
-> - zh_CN: ![一键复制 skill 配置](https://img.alicdn.com/imgextra/i3/O1CN01Ow7zAMmLeBJ2Yc1a_!!6000000004199-2-tps-1260-734.png)
-> - en_US: ![Copy Skill Config](https://img.alicdn.com/imgextra/i1/O1CN0175UzeUMuM4D64tUK_!!6000000003951-2-tps-2994-1634.png)
 
 收到粘贴的配置（多行 `key: value`，含 `server_domain` / `api_key` / `api_secret`）后，按 `references/setup.md`「Agent 写入规范」写入（用户提供内容即更新意图：直接合并写入，不询问确认），再重跑原命令。
